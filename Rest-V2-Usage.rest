@@ -285,7 +285,32 @@ Delete a performance result by ID
 
 Deletes the performance result with the given id. Authentication is required for this end point.
 
-Get Performance Results by task name
+Get Performance Results By Task ID
+``````````````````````````````````
+:: 
+
+ GET /perf/task_id/<task_id>
+
+Fetches the performance results with the given task name.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``started_after``
+     - string
+     - The start date (included) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
+   * - ``finished_before``
+     - string
+     - The end date (excluded) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
+   * - ``tags``
+     - string
+     - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+
+Get Performance Results By Task Name
 ````````````````````````````````````
 :: 
 
