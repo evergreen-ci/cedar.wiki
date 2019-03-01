@@ -287,5 +287,61 @@ Fetches the performance result with the given id.
    * - ``id``
      - string
      - The unique identifier of the performance result to retrieve.
+
+Delete a performance result by ID
+`````````````````````````````````
+:: 
+
+ DELETE /perf/<id>
+
+Deletes the performance result with the given id. Authentication is required for this end point.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``id``
+     - string
+     - The unique identifier of the performance result to retrieve.
+
+Get Performance Results by task name
+````````````````````````````````````
+:: 
+
+ GET /perf/task_name/<task_name>
+
+Fetches the performance results with the given task name.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``task_name``
+     - string
+     - The name of the task.
  
+Get Performance Results by version
+``````````````````````````````````
+:: 
+
+ GET /perf/version/<version>
+
+Fetches the performance results with the given version.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``version``
+     - string
+     - Version id from Evergreen.
 
