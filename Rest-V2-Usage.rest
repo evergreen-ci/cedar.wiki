@@ -310,7 +310,7 @@ Fetches the performance results with the given task name.
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
 
-Get Performance Results by version
+Get Performance Results By Version
 ``````````````````````````````````
 :: 
 
