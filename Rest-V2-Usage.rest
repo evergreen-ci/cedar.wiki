@@ -164,7 +164,7 @@ Objects
      - Description
    * - ``ts`` 
      - time
-     - ??? Time of metric collection.
+     - Time of metric collection.
    * - ``counters``
      - performance_counters_object
      - Object containing totals for counters.
@@ -173,7 +173,7 @@ Objects
      -  Object containing totals for timers.
    * - ``gauges``
      - performance_gauges_object
-     - ??? Object containing totals for gauges.
+     - Object containing totals for gauges.
 
 .. list-table:: **Performance Counters**
    :widths: 25 10 55
@@ -209,7 +209,7 @@ Objects
      - time.Duration
      - Total time (duration + waiting).
  
-.. list-table:: **Performance Gauges???**
+.. list-table:: **Performance Gauges**
    :widths: 25 10 55
    :header-rows: 1
 
