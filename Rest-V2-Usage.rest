@@ -277,17 +277,6 @@ Get A Performance Result by ID
 
 Fetches the performance result with the given id.
 
-.. list-table:: **Parameters**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name        
-     - Type           
-     - Description
-   * - ``id``
-     - string
-     - The unique identifier of the performance result to retrieve.
-
 Delete a performance result by ID
 `````````````````````````````````
 :: 
@@ -295,17 +284,6 @@ Delete a performance result by ID
  DELETE /perf/<id>
 
 Deletes the performance result with the given id. Authentication is required for this end point.
-
-.. list-table:: **Parameters**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name        
-     - Type           
-     - Description
-   * - ``id``
-     - string
-     - The unique identifier of the performance result to retrieve.
 
 Get Performance Results by task name
 ````````````````````````````````````
@@ -322,10 +300,16 @@ Fetches the performance results with the given task name.
    * - Name        
      - Type           
      - Description
-   * - ``task_name``
+   * - ``started_after``
      - string
-     - The name of the task.
- 
+     - The start date (included) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
+   * - ``finished_before``
+     - string
+     - The end date (excluded) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
+   * - ``tags``
+     - string
+     - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+
 Get Performance Results by version
 ``````````````````````````````````
 :: 
@@ -341,7 +325,41 @@ Fetches the performance results with the given version.
    * - Name        
      - Type           
      - Description
-   * - ``version``
+   * - ``started_after``
      - string
-     - Version id from Evergreen.
+     - The start date (included) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
+   * - ``finished_before``
+     - string
+     - The end date (excluded) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
+   * - ``tags``
+     - string
+     - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
 
+Get Performance Result With Children By ID
+``````````````````````````````````````````
+:: 
+
+ GET /perf/children/<id>
+
+Fetches the performance result with the given id and its children.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``started_after``
+     - string
+     - The start date (included) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
+   * - ``finished_before``
+     - string
+     - The end date (excluded) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
+   * - ``max_depth``
+     - int
+     - Limit of depth of child search. If set to -1, will search children without depth limit.
+   * - ``tags``
+     - string
+     - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+  
