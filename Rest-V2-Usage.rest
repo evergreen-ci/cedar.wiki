@@ -1,0 +1,215 @@
+.. contents:: `Table of contents`
+   :depth: 4
+   :local:
+
+General Functionality
+=====================
+
+A note on authentication
+------------------------
+
+Many of the these REST endpoints require authentication to access. These will return a 404 if no authentication headers are sent, if the username is invalid, or if the API key is incorrect. With a valid LDAP username and password fetch the corresponding API key (see `/admin/users/key`) and set the two headers, `Api-User` and `Api-Key`, with the LDAP username and fetched API key, respectively.
+
+Content Type and Communication
+------------------------------
+The API accepts and returns all results in JSON. Some resources also allow 
+URL parameters to provide additional specificity to a request.
+
+Errors
+------
+When an error is encountered during a request, the API returns a JSON 
+object with the HTTP status code and a message describing the error of the form:
+
+::
+
+  {
+   "status": <http_status_code>,
+   "error": <error message>
+  }
+
+Dates
+-----
+Date fields are returned and accepted in ISO-8601 UTC extended format. They contain 
+3 fractional seconds with a ‘dot’ separator. 
+
+Empty Fields
+------------
+A returned object will always contain its complete list of fields. Any field 
+that does not have an associated value will be filled with JSON's null value. 
+
+Resources
+=========
+
+The API has a series of implemented objects that it returns depending on the 
+queried endpoint. 
+
+Performance Result
+----
+A performance result represents the data generated and used by Evergreen's performance tests.
+
+Objects
+~~~~~~~
+
+.. list-table:: **Performance Result**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``name``
+     - string
+     - Unique identifier of this performance result.
+   * - ``info``
+     - performance_result_info_object
+     - Object containing additional information about this performance result.
+   * - ``created_at``
+     - time
+     - Time that the performance test was created.
+   * - ``completed_at``
+     - time
+     - Time that the performance test completed.
+   * - ``version``
+     - int
+     - ??? Run of this specific performance test.
+   * - ``artifacts``
+     - array
+     - List of artifact_info_objects relevant to this performance result.
+   * - ``total``
+     - performance_event_object
+     - Summation of various performance-related metric time series data.
+   * - ``rollups``
+     - perf_rollups_object
+     - Rollup metric data.
+
+.. list-table:: **Performance Result Info**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``project``
+     - string
+     - Name of the Evergreen project.
+   * - ``version``
+     - string
+     - Version id from Evergreen.
+   * - ``task_name``
+     - string
+     - Name of the Evergreen task.
+   * - ``task_id``
+     - string
+     - Unique identifier for this task run.
+   * - ``execution``
+     - int
+     - Execution (run) of this specific task_id.
+   * - ``test_name``
+     - string
+     - Name of the performance test.
+   * - ``trial``
+     - int
+     - Run of this specific test.
+   * - ``parent``
+     - string
+     - If a subtest, the unique identifier of the performance_result_object representing the parent test.
+   * - ``tags``
+     - array
+     - List of strings representing any tags that are relevant for this test.
+   * - ``arguments``
+     - map[string]int
+     - Map of arguments (such as thread level) for this specific test run.
+   * - ``schema``
+     - int 
+     - Schema version of this performance result.
+
+.. list-table:: **Artifact Info**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``type``
+     - string
+     - Type of Pail bucket (currently supports S3, GridFS, and Local implementations).
+   * - ``bucket``
+     - string
+     - Name of the bucket.
+   * - ``path``
+     - string
+     - Path to the artifact in the bucket.
+   * - ``format``
+     - string 
+     - Format of the data (ftdc, bson, json, csv, or text) at path.
+   * - ``compression``
+     - string
+     - Compression of the file at path (none, targz, zip, gz, or xz).
+   * - ``schema``
+     - string
+     - Schema of the file at path (raw-events, collapsed-events, interval-summarization, or histogram).
+   * - ``tags``
+     - array
+     - List of strings representing tags that are relevant for this specific artifact.
+   * - ``created_at``
+     - time
+     - Time this artifact was created.
+
+.. list-table:: **Performance Event**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``ts`` 
+     - time
+     - ??? Time of metric collection.
+   * - ``counters``
+     - performance_counters_object
+     - Object containing totals for counters.
+   * - ``timers`` 
+     - performance_timers_object
+     -  Object containing totals for timers.
+   * - ``gauges``
+     - performance_gauges_object
+     - ??? Object containing totals for gauges.
+
+.. list-table:: **Performance Counters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``n``
+     - int
+     - Total number of samples collected in this time series data.
+   * - ``ops``
+     - int
+     - Total number of operations counted in this time series data.
+   * - ``size``
+     - int 
+     - Total size of all operations.
+   * - ``errors``
+     - int
+     - Total number of errors counted in this time series data.
+  
+.. list-table:: **Performance Timers**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``duration``
+     - time.Duration
+     - Total duration of all operations.
+   * - ``total``
+     - time.Duration
+     - Total time (duration + waiting).
+ 
+
+
+
+
