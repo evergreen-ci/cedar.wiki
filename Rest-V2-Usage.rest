@@ -358,7 +358,7 @@ Fetches the performance result with the given id and its children.
      - The end date (excluded) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
    * - ``max_depth``
      - int
-     - Limit of depth of child search. If set to -1, will search children without depth limit.
+     - Depth limit on child search. If set to -1, will search children without depth limit.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
