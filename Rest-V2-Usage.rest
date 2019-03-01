@@ -366,7 +366,7 @@ Get Performance Result With Children By ID
 
  GET /perf/children/<id>
 
-Fetches the performance result with the given id and its children.
+Fetches the performance result and its children with the given id.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
