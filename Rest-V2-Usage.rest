@@ -209,7 +209,83 @@ Objects
      - time.Duration
      - Total time (duration + waiting).
  
+.. list-table:: **Performance Gauges???**
+   :widths: 25 10 55
+   :header-rows: 1
 
+   * - Name
+     - Type
+     - Description
+   * - ``state``
+     - int
+     - Final state.
+   * - ``workers``
+     - int
+     - Total number of workers.
+   * - ``failed``
+     - bool
+     - Whether the test failed or not.
+    
+ .. list-table:: **Perf Rollups**
+   :widths: 25 10 55
+   :header-rows: 1
 
+   * - Name
+     - Type
+     - Description
+   * - ``stats``
+     - array
+     - List of perf_rollup_objects.
+   * - ``processed_at``
+     - time
+     - Most recent time these rollups were processed.
+   * - ``count``
+     - int
+     - Total number of rollups (length of stats).
+   * - ``valid``
+     - bool
+     - Whether the rollups in stats are valid or not.
 
+ .. list-table:: **Perf Rollup Value**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``name``
+     - string
+     - Name of the rollup.
+   * - ``val``
+     - int/float
+     - Value of the rollup.
+   * - ``version``
+     - int
+     - Version of the rollup.
+   * - ``user``
+     - bool
+     - Whether the rollup was user submitted or not.
+     
+Endpoints
+~~~~~~~~~
+
+Get A Performance Result by ID
+`````````````````````````````
+:: 
+
+ GET /perf/<id>
+
+Fetches the performance result with the given id.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``id``
+     - string
+     - The unique identifier of the performance result to retrieve.
+ 
 
