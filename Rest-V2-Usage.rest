@@ -72,7 +72,6 @@ Objects
    * - ``artifacts``
      - array
      - List of artifact_info_objects relevant to this performance result.
-     - Summation of various performance-related metric time series data.
    * - ``rollups``
      - perf_rollups_object
      - Rollup metric data.
