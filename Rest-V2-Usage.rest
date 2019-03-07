@@ -69,14 +69,9 @@ Objects
    * - ``completed_at``
      - time
      - Time that the performance test completed.
-   * - ``version``
-     - int
-     - ??? Run of this specific performance test.
    * - ``artifacts``
      - array
      - List of artifact_info_objects relevant to this performance result.
-   * - ``total``
-     - performance_event_object
      - Summation of various performance-related metric time series data.
    * - ``rollups``
      - perf_rollups_object
@@ -119,9 +114,6 @@ Objects
    * - ``arguments``
      - map[string]int
      - Map of arguments (such as thread level) for this specific test run.
-   * - ``schema``
-     - int 
-     - Schema version of this performance result.
 
 .. list-table:: **Artifact Info**
    :widths: 25 10 55
@@ -154,77 +146,6 @@ Objects
    * - ``created_at``
      - time
      - Time this artifact was created.
-
-.. list-table:: **Performance Event**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - ``ts`` 
-     - time
-     - Time of metric collection.
-   * - ``counters``
-     - performance_counters_object
-     - Object containing totals for counters.
-   * - ``timers`` 
-     - performance_timers_object
-     -  Object containing totals for timers.
-   * - ``gauges``
-     - performance_gauges_object
-     - Object containing totals for gauges.
-
-.. list-table:: **Performance Counters**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - ``n``
-     - int
-     - Total number of samples collected in this time series data.
-   * - ``ops``
-     - int
-     - Total number of operations counted in this time series data.
-   * - ``size``
-     - int 
-     - Total size of all operations.
-   * - ``errors``
-     - int
-     - Total number of errors counted in this time series data.
-  
-.. list-table:: **Performance Timers**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - ``duration``
-     - time.Duration
-     - Total duration of all operations.
-   * - ``total``
-     - time.Duration
-     - Total time (duration + waiting).
- 
-.. list-table:: **Performance Gauges**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - ``state``
-     - int
-     - Final state.
-   * - ``workers``
-     - int
-     - Total number of workers.
-   * - ``failed``
-     - bool
-     - Whether the test failed or not.
     
  .. list-table:: **Perf Rollups**
    :widths: 25 10 55
