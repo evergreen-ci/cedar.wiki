@@ -146,7 +146,7 @@ Objects
      - time
      - Time this artifact was created.
     
- .. list-table:: **Perf Rollups**
+.. list-table:: **Perf Rollups**
    :widths: 25 10 55
    :header-rows: 1
 
@@ -166,7 +166,7 @@ Objects
      - bool
      - Whether the rollups in stats are valid or not.
 
- .. list-table:: **Perf Rollup Value**
+.. list-table:: **Perf Rollup Value**
    :widths: 25 10 55
    :header-rows: 1
 
