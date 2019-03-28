@@ -8,7 +8,7 @@ General Functionality
 A note on authentication
 ------------------------
 
-Though most of these REST endpoints require authentication to access, those that do will return a 404 if no authentication headers are sent, if the username is invalid, or if the API key is incorrect. With a valid LDAP username and password fetch the corresponding API key (see `/admin/users/key`) and set the two headers, `Api-User` and `Api-Key`, with the LDAP username and fetched API key, respectively.
+Though most of these REST endpoints do not require authentication to access, those that do will return a 404 if no authentication headers are sent, if the username is invalid, or if the API key is incorrect. With a valid LDAP username and password fetch the corresponding API key (see `/admin/users/key`) and set the two headers, `Api-User` and `Api-Key`, with the LDAP username and fetched API key, respectively.
 
 Content Type and Communication
 ------------------------------
