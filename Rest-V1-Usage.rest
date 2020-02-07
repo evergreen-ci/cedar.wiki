@@ -193,7 +193,7 @@ Objects
 Endpoints
 ~~~~~~~~~
 
-Get A Performance Result by ID
+Get A Performance Result By ID
 `````````````````````````````
 :: 
 
@@ -201,7 +201,7 @@ Get A Performance Result by ID
 
 Fetches the performance result with the given id.
 
-Delete a performance result by ID
+Delete A Performance Result By ID
 `````````````````````````````````
 :: 
 
