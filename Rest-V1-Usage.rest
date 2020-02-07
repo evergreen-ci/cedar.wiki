@@ -213,7 +213,53 @@ A log represents the metadata of a cedar buildlogger log.
    * - ``artifact``
      - perf_rollups_object
      - Object containing information about the "bucket" (offline blob storage) where the log lines are stored.
-     
+
+.. list-table:: **Log Info**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``project``
+     - string
+     - Name of the Evergreen project.
+   * - ``version``
+     - string
+     - Version id from Evergreen.
+   * - ``variant``
+     - string
+     - Build variant from Evergreen.
+   * - ``task_name``
+     - string
+     - Name of the Evergreen task.
+   * - ``task_id``
+     - string
+     - Unique identifier for this task run.
+   * - ``execution``
+     - int
+     - Execution (run) of this specific task_id.
+   * - ``test_name``
+     - string
+     - Name of the test.
+   * - ``trial``
+     - int
+     - Run of this specific test.
+   * - ``process_name``
+     - string
+     - Name of process the log is capturing.
+   * - ``format``
+     - string
+     - Format of the log (text, JSON, etc).
+   * - ``tags``
+     - array
+     - List of strings representing any tags that are relevant for this test.
+   * - ``arguments``
+     - map[string]int
+     - Map of arguments (such as thread level) for this specific test run. 
+  * - ``exit_code``
+     - int
+     - Exit code of process.    
 Endpoints
 ~~~~~~~~~
 
