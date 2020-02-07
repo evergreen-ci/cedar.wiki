@@ -192,7 +192,7 @@ A log represents the metadata of a cedar buildlogger log.
    :widths: 25 10 55
    :header-rows: 1
  
-  * - Name
+   * - Name
      - Type
      - Description
    * - ``ID``
