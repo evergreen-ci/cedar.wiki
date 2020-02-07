@@ -184,123 +184,6 @@ Objects
      - bool
      - Whether the rollup was user submitted or not.
 
-Log
-----
-A log represents the metadata of a cedar buildlogger log.
-
-Objects
-~~~~~~~
-
-.. list-table:: **Log**
-   :widths: 25 10 55
-   :header-rows: 1
- 
-   * - Name
-     - Type
-     - Description
-   * - ``id``
-     - string
-     - Unique identifier of this log.
-   * - ``info``
-     - log_info_object
-     - Object containing additional information about this log.
-   * - ``created_at``
-     - time
-     - Time that the log was created.
-   * - ``completed_at``
-     - time
-     - Time that the log was completed.
-   * - ``duration``
-     - float64
-     - Total duration (in seconds) of the log.
-   * - ``artifact``
-     - log_artifact_info_object
-     - Object containing information about the "bucket" (offline blob storage) where the log lines are stored.
-
-.. list-table:: **Log Info**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - ``project``
-     - string
-     - Name of the Evergreen project.
-   * - ``version``
-     - string
-     - Version id from Evergreen.
-   * - ``variant``
-     - string
-     - Build variant from Evergreen.
-   * - ``task_name``
-     - string
-     - Name of the Evergreen task.
-   * - ``task_id``
-     - string
-     - Unique identifier for this task run.
-   * - ``execution``
-     - int
-     - Execution (run) of this specific task_id.
-   * - ``test_name``
-     - string
-     - Name of the test.
-   * - ``trial``
-     - int
-     - Run of this specific test.
-   * - ``process_name``
-     - string
-     - Name of process the log is capturing.
-   * - ``format``
-     - string
-     - Format of the log (text, JSON, etc).
-   * - ``tags``
-     - array
-     - List of strings representing any tags that are relevant for this test, task, or log.
-   * - ``arguments``
-     - map[string]int
-     - Map of arguments (such as thread level) for this specific test run, task run, or log. 
-   * - ``exit_code``
-     - int
-     - Exit code of the process.  
-
-.. list-table:: **Log Artifact Info**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - ``Type``
-     - string
-     - The bucket type.
-   * - ``prefix``
-     - string
-     - The bucket prefix.
-   * - ``chunks``
-     - array
-     - List log_chunk_info_objects for this log.
-
-.. list-table:: **Log Chunk Info**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - ``key``
-     - string
-     - Key of the file in the bucket containing this chunk.
-   * - ``num_lines``
-     - int
-     - Number of log lines in this chunk.
-   * - ``start``
-     - time
-     - First timestamp of this chunk.
-   * - ``end``
-     - time
-     - Last timestamp of this chunk.
-
 Endpoints
 ~~~~~~~~~
 
@@ -422,4 +305,121 @@ Fetches the performance result and its children with the given id.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+
+Log
+----
+A log represents the metadata of a cedar buildlogger log.
+
+Objects
+~~~~~~~
+
+.. list-table:: **Log**
+   :widths: 25 10 55
+   :header-rows: 1
+ 
+   * - Name
+     - Type
+     - Description
+   * - ``id``
+     - string
+     - Unique identifier of this log.
+   * - ``info``
+     - log_info_object
+     - Object containing additional information about this log.
+   * - ``created_at``
+     - time
+     - Time that the log was created.
+   * - ``completed_at``
+     - time
+     - Time that the log was completed.
+   * - ``duration``
+     - float64
+     - Total duration (in seconds) of the log.
+   * - ``artifact``
+     - log_artifact_info_object
+     - Object containing information about the "bucket" (offline blob storage) where the log lines are stored.
+
+.. list-table:: **Log Info**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``project``
+     - string
+     - Name of the Evergreen project.
+   * - ``version``
+     - string
+     - Version id from Evergreen.
+   * - ``variant``
+     - string
+     - Build variant from Evergreen.
+   * - ``task_name``
+     - string
+     - Name of the Evergreen task.
+   * - ``task_id``
+     - string
+     - Unique identifier for this task run.
+   * - ``execution``
+     - int
+     - Execution (run) of this specific task_id.
+   * - ``test_name``
+     - string
+     - Name of the test.
+   * - ``trial``
+     - int
+     - Run of this specific test.
+   * - ``process_name``
+     - string
+     - Name of process the log is capturing.
+   * - ``format``
+     - string
+     - Format of the log (text, JSON, etc).
+   * - ``tags``
+     - array
+     - List of strings representing any tags that are relevant for this test, task, or log.
+   * - ``arguments``
+     - map[string]int
+     - Map of arguments (such as thread level) for this specific test run, task run, or log. 
+   * - ``exit_code``
+     - int
+     - Exit code of the process.  
+
+.. list-table:: **Log Artifact Info**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``Type``
+     - string
+     - The bucket type.
+   * - ``prefix``
+     - string
+     - The bucket prefix.
+   * - ``chunks``
+     - array
+     - List log_chunk_info_objects for this log.
+
+.. list-table:: **Log Chunk Info**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``key``
+     - string
+     - Key of the file in the bucket containing this chunk.
+   * - ``num_lines``
+     - int
+     - Number of log lines in this chunk.
+   * - ``start``
+     - time
+     - First timestamp of this chunk.
+   * - ``end``
+     - time
+     - Last timestamp of this chunk.
   
