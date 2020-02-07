@@ -211,7 +211,7 @@ A log represents the metadata of a cedar buildlogger log.
      - float64
      - Total duration (in seconds) of the log.
    * - ``artifact``
-     - perf_rollups_object
+     - log_artifact_info_object
      - Object containing information about the "bucket" (offline blob storage) where the log lines are stored.
 
 .. list-table:: **Log Info**
@@ -260,7 +260,24 @@ A log represents the metadata of a cedar buildlogger log.
    * - ``exit_code``
      - int
      - Exit code of process.  
-  
+
+.. list-table:: **Log Artifact Info**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``Type``
+     - string
+     - The bucket type.
+   * - ``prefix``
+     - string
+     - The bucket prefix.
+   * - ``chunks``
+     - array
+     - List log_chunk_info_objects for this log.
+
 Endpoints
 ~~~~~~~~~
 
