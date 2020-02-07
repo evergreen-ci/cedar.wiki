@@ -441,7 +441,7 @@ Objects
 Endpoints
 ~~~~~~~~~
 
-Get a Log by ID
+Get A Log By ID
 ````````````````
 :: 
 
