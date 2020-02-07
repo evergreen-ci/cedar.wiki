@@ -257,9 +257,10 @@ A log represents the metadata of a cedar buildlogger log.
    * - ``arguments``
      - map[string]int
      - Map of arguments (such as thread level) for this specific test run. 
-  * - ``exit_code``
+   * - ``exit_code``
      - int
-     - Exit code of process.    
+     - Exit code of process.  
+  
 Endpoints
 ~~~~~~~~~
 
