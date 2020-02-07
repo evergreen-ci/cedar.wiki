@@ -184,9 +184,35 @@ Objects
      - bool
      - Whether the rollup was user submitted or not.
 
+Log
+----
+A log represents the metadata of a cedar buildlogger log.
+
 .. list-table:: **Log**
    :widths: 25 10 55
    :header-rows: 1
+ 
+  * - Name
+     - Type
+     - Description
+   * - ``ID``
+     - string
+     - Unique identifier of this log.
+   * - ``info``
+     - log_info_object
+     - Object containing additional information about this log.
+   * - ``created_at``
+     - time
+     - Time that the log was created.
+   * - ``completed_at``
+     - time
+     - Time that the log was completed.
+   * - ``duration``
+     - float64
+     - Total duration (in seconds) of the log.
+   * - ``artifact``
+     - perf_rollups_object
+     - Object containing information about the "bucket" (offline blob storage) where the log lines are stored.
      
 Endpoints
 ~~~~~~~~~
