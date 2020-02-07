@@ -253,10 +253,10 @@ A log represents the metadata of a cedar buildlogger log.
      - Format of the log (text, JSON, etc).
    * - ``tags``
      - array
-     - List of strings representing any tags that are relevant for this test.
+     - List of strings representing any tags that are relevant for this test, task, or log.
    * - ``arguments``
      - map[string]int
-     - Map of arguments (such as thread level) for this specific test run. 
+     - Map of arguments (such as thread level) for this specific test run, task run, or log. 
    * - ``exit_code``
      - int
      - Exit code of the process.  
