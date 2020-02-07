@@ -188,6 +188,9 @@ Log
 ----
 A log represents the metadata of a cedar buildlogger log.
 
+Objects
+~~~~~~~
+
 .. list-table:: **Log**
    :widths: 25 10 55
    :header-rows: 1
