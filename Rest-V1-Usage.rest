@@ -183,6 +183,10 @@ Objects
    * - ``user``
      - bool
      - Whether the rollup was user submitted or not.
+
+.. list-table:: **Log**
+   :widths: 25 10 55
+   :header-rows: 1
      
 Endpoints
 ~~~~~~~~~
