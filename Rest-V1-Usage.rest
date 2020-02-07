@@ -596,8 +596,8 @@ Fetches the log metadata with the given task id and test name.
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
 
-Get Logs By Test Name
-`````````````````````````````
+Get Logs By Group Name
+```````````````````````
 :: 
 
  GET /buildlogger/test_name/{task_id}/{test_name}/group/{group_id}
