@@ -86,6 +86,12 @@ Objects
      - Name of the Evergreen project.
    * - ``version``
      - string
+   * - ``order``
+     - int
+     - Evergreen order.
+   * - ``variant``
+     - string
+     - Build variant from Evergreen.
      - Version id from Evergreen.
    * - ``task_name``
      - string
@@ -209,7 +215,7 @@ Get Performance Results By Task ID
 
  GET /perf/task_id/<task_id>
 
-Fetches the performance results with the given task name.
+Fetches the performance results with the given task id.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -243,6 +249,12 @@ Fetches the performance results with the given task name.
    * - Name        
      - Type           
      - Description
+   * - ``project``
+     - string    
+     - The name of the Evergreen project.
+   * - ``variant``
+     - string
+     - The name of the Evergreen build variant.
    * - ``started_after``
      - string
      - The start date (included) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
@@ -252,6 +264,9 @@ Fetches the performance results with the given task name.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+   * - ``limit``
+     - int
+     - Optional. Limit the number of results returned.
 
 Get Performance Results By Version
 ``````````````````````````````````
@@ -306,9 +321,9 @@ Fetches the performance result and its children with the given id.
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
 
-Log
-----
-A log represents the metadata of a cedar buildlogger log.
+Buildlogger Log
+---------------
+A buildlogger log represents log lines collected during an Evergreen task or test.
 
 Objects
 ~~~~~~~
@@ -422,4 +437,195 @@ Objects
    * - ``end``
      - time
      - Last timestamp of this chunk.
-  
+
+Endpoints
+~~~~~~~~~
+
+Get a Log by ID
+````````````````
+:: 
+
+ GET /buildlogger/<id>
+
+Fetches the log with the given id.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``start``
+     - string
+     - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+   * - ``end``
+     - string
+     - Optional. The end time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+   * - ``print_priority``
+     - string
+     - Optional. If "true" the log lines will be returned prefixed with their priority.
+   * - ``print_time``
+     - string
+     - Optional. If "true" the log lines will be returned prefixed with their timestamp.
+   * - ``limit``
+     - int
+     - Optional. The limit on the number of log lines to return.
+ 
+
+Get Log Metadata by ID
+``````````````````````
+:: 
+
+ GET /buildlogger/<id>/meta
+
+Fetches the log metadata with the given id.
+
+Get Logs By Task ID
+```````````````````
+:: 
+
+ GET /buildlogger/task_id/<task_id>
+
+Fetches the logs with the given task id.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``proc_name``
+     - string
+     - Optional. The name of the process.
+   * - ``execution``
+     - int
+     - Optional. Execution of the task id.
+   * - ``start``
+     - string
+     - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+   * - ``end``
+     - string
+     - Optional. The end time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+   * - ``print_priority``
+     - string
+     - Optional. If "true" the log lines will be returned prefixed with their priority.
+   * - ``print_time``
+     - string
+     - Optional. If "true" the log lines will be returned prefixed with their timestamp.
+   * - ``limit``
+     - int
+     - Optional. The limit on the number of log lines to return.
+   * - ``n``
+     - int
+     - Optional. If set to anything greater than 0, will return the last N lines of the log.
+   * - ``tags``
+     - string
+     - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+
+Get Log Metadata By Task ID
+```````````````````````````
+:: 
+
+ GET /buildlogger/task_id/<task_id>/meta
+
+Fetches the log metadata with the given task id.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``tags``
+     - string
+     - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+
+Get Logs By Test Name
+`````````````````````
+:: 
+
+ GET /buildlogger/test_name/{task_id}/{test_name}
+
+Fetches the logs with the given task id and test name.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``start``
+     - string
+     - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+   * - ``end``
+     - string
+     - Optional. The end time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+   * - ``print_priority``
+     - string
+     - Optional. If "true" the log lines will be returned prefixed with their priority.
+   * - ``print_time``
+     - string
+     - Optional. If "true" the log lines will be returned prefixed with their timestamp.
+   * - ``limit``
+     - int
+     - Optional. The limit on the number of log lines to return.
+   * - ``tags``
+     - string
+     - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+
+Get Log Metadata By Test Name
+`````````````````````````````
+:: 
+
+ GET /buildlogger/test_name/{task_id}/{test_name}/meta
+
+Fetches the log metadata with the given task id and test name.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``tags``
+     - string
+     - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+
+Get Logs By Test Name
+`````````````````````````````
+:: 
+
+ GET /buildlogger/test_name/{task_id}/{test_name}/group/{group_id}
+
+Fetches the logs with the given task id, test name, and group id.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``start``
+     - string
+     - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+   * - ``end``
+     - string
+     - Optional. The end time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+   * - ``print_priority``
+     - string
+     - Optional. If "true" the log lines will be returned prefixed with their priority.
+   * - ``print_time``
+     - string
+     - Optional. If "true" the log lines will be returned prefixed with their timestamp.
+   * - ``limit``
+     - int
+     - Optional. The limit on the number of log lines to return.
+   * - ``tags``
+     - string
+     - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
