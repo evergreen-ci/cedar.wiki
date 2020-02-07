@@ -195,7 +195,7 @@ A log represents the metadata of a cedar buildlogger log.
    * - Name
      - Type
      - Description
-   * - ``ID``
+   * - ``id``
      - string
      - Unique identifier of this log.
    * - ``info``
@@ -277,6 +277,26 @@ A log represents the metadata of a cedar buildlogger log.
    * - ``chunks``
      - array
      - List log_chunk_info_objects for this log.
+
+.. list-table:: **Log Chunk Info**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``key``
+     - string
+     - Key of the file in the bucket containing this chunk.
+   * - ``num_lines``
+     - int
+     - Number of log lines in this chunk.
+   * - ``start``
+     - time
+     - First timestamp of this chunk.
+   * - ``end``
+     - time
+     - Last timestamp of this chunk.
 
 Endpoints
 ~~~~~~~~~
