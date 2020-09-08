@@ -408,7 +408,7 @@ Objects
    * - Name
      - Type
      - Description
-   * - ``Type``
+   * - ``type``
      - string
      - The bucket type.
    * - ``prefix``
@@ -471,7 +471,7 @@ Fetches the log with the given id.
    * - ``limit``
      - int
      - Optional. The limit on the number of log lines to return.
- 
+
 
 Get Log Metadata by ID
 ``````````````````````
@@ -629,3 +629,46 @@ Fetches the logs with the given task id, test name, and group id.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+
+System Metric
+-------------
+A system metric represents time series data of a host runtime metric during an Evergreen task.
+
+Endpoints
+~~~~~~~~~
+
+Get A System Metric By Task ID
+``````````````````````````````
+:: 
+
+ GET /system_metrics/type/{task_id}/{type}
+
+Fetches the system metric for the given task ID and type of metric. The format of the result and the depend on the metric type being requested.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``execution``
+     - int
+     - Optional. The execution number for the task. Defaults to the latest task execution if unspecified.
+
+.. list-table:: **Metric Types**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Format           
+     - Description
+   * - ``disk_usage``
+     - FTDC
+     - Information about the host disk usage.
+   * - ``process``
+     - JSON
+     - Information about the processes running on the host.
+   * - ``uptime``
+     - FTDC
+     - Information about the host uptime.
