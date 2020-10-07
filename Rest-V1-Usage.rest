@@ -698,7 +698,7 @@ Objects
      - The name of the test.
    * - ``trial``
      - int
-     - The test trial number.
+     - Optional. The test trial number.
    * - ``status``
      - string
      - The outcome of the test.
