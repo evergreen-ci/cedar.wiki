@@ -672,3 +672,69 @@ Fetches the system metric for the given task ID and type of metric. The format o
    * - ``uptime``
      - FTDC
      - Information about the host uptime.
+
+Test Results
+---------------
+A test result represents results of test execution collected during an Evergreen task.
+
+Objects
+~~~~~~~
+
+.. list-table:: **APITestResult**
+   :widths: 25 10 55
+   :header-rows: 1
+ 
+   * - Name
+     - Type
+     - Description
+   * - ``task_id``
+     - string
+     - The ID of the task that ran this test.
+   * - ``execution``
+     - int
+     - The task execution number.
+   * - ``test_name``
+     - string
+     - The name of the test.
+   * - ``trial``
+     - int
+     - The test trial number.
+   * - ``status``
+     - string
+     - The outcome of the test.
+   * - ``log_url``
+     - string
+     - A link to retrieve the test logs for this result.
+   * - ``line_num``
+     - int
+     - The line number in the test logs for this test.
+   * - ``task_create_time``
+     - time
+     - The time the task was created for this test.
+   * - ``test_start_time``
+     - time
+     - The time the test started.
+   * - ``test_end_time``
+     - time
+     - The time the test ended.
+
+Endpoints
+~~~~~~~~~
+
+
+Get All Test Results By Task ID
+```````````````````````````````
+:: 
+
+ GET /testresults/test_name/{task_id}
+
+Fetches all test results for the given task ID.
+
+
+Get A Test Result By Task ID And Test Name
+``````````````````````````````````````````
+:: 
+
+ GET /testresults/test_name/{task_id}/{test_name}
+
+Fetches all test results for the given task ID and test name.
