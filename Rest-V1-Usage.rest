@@ -726,15 +726,14 @@ Get All Test Results By Task ID
 ```````````````````````````````
 :: 
 
- GET /testresults/test_name/{task_id}
+ GET /test_results/task_id/{task_id}
 
 Fetches all test results for the given task ID.
-
 
 Get A Test Result By Task ID And Test Name
 ``````````````````````````````````````````
 :: 
 
- GET /testresults/test_name/{task_id}/{test_name}
+ GET /test_results/test_name/{task_id}/{test_name}
 
 Fetches all test results for the given task ID and test name.
