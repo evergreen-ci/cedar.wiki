@@ -501,7 +501,7 @@ Fetches the logs with the given task id.
      - Optional. The name of the process.
    * - ``execution``
      - int
-     - Optional. Execution of the task id.
+     - Optional. Execution of the task id. If not specified, will return the latest execution.
    * - ``start``
      - string
      - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
@@ -520,6 +520,9 @@ Fetches the logs with the given task id.
    * - ``n``
      - int
      - Optional. If set to anything greater than 0, will return the last N lines of the log.
+   * - ``paginate``
+     - bool
+     - Optional. If set to "true", the logs will be paginated. Ignored if ``limit`` or ``n`` set.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
@@ -539,6 +542,9 @@ Fetches the log metadata with the given task id.
    * - Name        
      - Type           
      - Description
+   * - ``execution``
+     - int
+     - Optional. Execution of the task id. If not specified, will return the latest execution.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
@@ -558,6 +564,12 @@ Fetches the logs with the given task id and test name.
    * - Name        
      - Type           
      - Description
+   * - ``proc_name``
+     - string
+     - Optional. The name of the process.
+   * - ``execution``
+     - int
+     - Optional. Execution of the task id. If not specified, will return the latest execution.
    * - ``start``
      - string
      - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
@@ -573,6 +585,9 @@ Fetches the logs with the given task id and test name.
    * - ``limit``
      - int
      - Optional. The limit on the number of log lines to return.
+   * - ``paginate``
+     - bool
+     - Optional. If set to "true", the logs will be paginated. Ignored if ``limit`` set.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
@@ -592,6 +607,9 @@ Fetches the log metadata with the given task id and test name.
    * - Name        
      - Type           
      - Description
+   * - ``execution``
+     - int
+     - Optional. Execution of the task id. If not specified, will return the latest execution.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
@@ -611,6 +629,9 @@ Fetches the logs with the given task id, test name, and group id.
    * - Name        
      - Type           
      - Description
+   * - ``execution``
+     - int
+     - Optional. Execution of the task id. If not specified, will return the latest execution.
    * - ``start``
      - string
      - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
@@ -626,6 +647,9 @@ Fetches the logs with the given task id, test name, and group id.
    * - ``limit``
      - int
      - Optional. The limit on the number of log lines to return.
+   * - ``paginate``
+     - bool
+     - Optional. If set to "true", the logs will be paginated. Ignored if ``limit`` set.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
