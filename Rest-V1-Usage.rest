@@ -754,6 +754,36 @@ Get All Test Results By Task ID
 
 Fetches all test results for the given task ID.
 
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``execution``
+     - int
+     - Optional. The execution number for the task. Defaults to the latest task execution if unspecified.
+
+Get All Test Results By Display Task ID
+```````````````````````````````````````
+:: 
+
+ GET /test_results/display_task_id/{display_task_id}
+
+Fetches all test results for the given display task ID.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``execution``
+     - int
+     - Optional. The execution number for the task. Defaults to the latest task execution if unspecified.
+
 Get A Test Result By Task ID And Test Name
 ``````````````````````````````````````````
 :: 
@@ -761,3 +791,14 @@ Get A Test Result By Task ID And Test Name
  GET /test_results/test_name/{task_id}/{test_name}
 
 Fetches all test results for the given task ID and test name.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``execution``
+     - int
+     - Optional. The execution number for the task. Defaults to the latest task execution if unspecified.
