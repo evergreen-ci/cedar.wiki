@@ -224,12 +224,6 @@ Fetches the performance results with the given task id.
    * - Name        
      - Type           
      - Description
-   * - ``started_after``
-     - string
-     - The start date (included) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
-   * - ``finished_before``
-     - string
-     - The end date (excluded) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
@@ -283,12 +277,6 @@ Fetches the performance results with the given version.
    * - Name        
      - Type           
      - Description
-   * - ``started_after``
-     - string
-     - The start date (included) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
-   * - ``finished_before``
-     - string
-     - The end date (excluded) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
@@ -458,10 +446,10 @@ Fetches the log with the given id.
      - Description
    * - ``start``
      - string
-     - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+     - Optional. The start time of the targeted time interval. The format is "YYYY-MM-DDTHH:MM:SS%2B00:00".
    * - ``end``
      - string
-     - Optional. The end time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+     - Optional. The end time of the targeted time interval. The format is "YYYY-MM-DDTHH:MM:SS%2B00:00".
    * - ``print_priority``
      - string
      - Optional. If "true" the log lines will be returned prefixed with their priority.
