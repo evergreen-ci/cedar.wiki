@@ -86,13 +86,13 @@ Objects
      - Name of the Evergreen project.
    * - ``version``
      - string
+     - Evergreen version ID.
    * - ``order``
      - int
      - Evergreen order.
    * - ``variant``
      - string
-     - Build variant from Evergreen.
-     - Version id from Evergreen.
+     - Evergreen build variant.
    * - ``task_name``
      - string
      - Name of the Evergreen task.
@@ -215,7 +215,7 @@ Get Performance Results By Task ID
 
  GET /perf/task_id/<task_id>
 
-Fetches the performance results with the given task id.
+Fetches the performance results with the given task id. Results are sorted by the ``created_at`` field in descending order.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -234,7 +234,7 @@ Get Performance Results By Task Name
 
  GET /perf/task_name/<task_name>
 
-Fetches the performance results with the given task name.
+Fetches the performance results with the given task name. Results are sorted by the ``info.order`` field in descending order.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -268,7 +268,7 @@ Get Performance Results By Version
 
  GET /perf/version/<version>
 
-Fetches the performance results with the given version.
+Fetches the performance results with the given version. Results are sorted by the ``created_at`` field in descending order. 
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -280,6 +280,12 @@ Fetches the performance results with the given version.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+   * - ``limit``
+     - int
+     - Optional. Limit the number of results returned, mostly used for pagination.
+   * - ``skip``
+     - int
+     - Optional. The number of results to skip before returning results, mostly used for pagination. Users typically do not need to set this parameter directly.
 
 Get Performance Result With Children By ID
 ``````````````````````````````````````````
@@ -287,7 +293,7 @@ Get Performance Result With Children By ID
 
  GET /perf/children/<id>
 
-Fetches the performance result and its children with the given id.
+Fetches the performance result and its children with the given id. Results are sorted by the ``created_at`` field in descending order.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
