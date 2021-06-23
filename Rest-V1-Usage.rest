@@ -490,12 +490,12 @@ Fetches the logs with the given task id.
    * - Name        
      - Type           
      - Description
-   * - ``proc_name``
-     - string
-     - Optional. The name of the process.
    * - ``execution``
      - int
      - Optional. Execution of the task id. If not specified, will return the latest execution.
+   * - ``proc_name``
+     - string
+     - Optional. The name of the process.
    * - ``start``
      - string
      - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
@@ -517,6 +517,49 @@ Fetches the logs with the given task id.
    * - ``paginate``
      - bool
      - Optional. If set to "true", the logs will be paginated. Ignored if ``limit`` or ``n`` set.
+   * - ``tags``
+     - string
+     - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
+
+Get Logs By Task ID And Group ID
+````````````````````````````````
+:: 
+
+ GET /buildlogger/task_id/{task_id}/group/{group_id}
+
+Fetches the logs with the given task id and group id.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``execution``
+     - int
+     - Optional. Execution of the task id. If not specified, will return the latest execution.
+   * - ``proc_name``
+     - string
+     - Optional. The name of the process.
+   * - ``start``
+     - string
+     - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+   * - ``end``
+     - string
+     - Optional. The end time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
+   * - ``print_priority``
+     - string
+     - Optional. If "true" the log lines will be returned prefixed with their priority.
+   * - ``print_time``
+     - string
+     - Optional. If "true" the log lines will be returned prefixed with their timestamp.
+   * - ``limit``
+     - int
+     - Optional. The limit on the number of log lines to return.
+   * - ``paginate``
+     - bool
+     - Optional. If set to "true", the logs will be paginated. Ignored if ``limit`` set.
    * - ``tags``
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
@@ -558,12 +601,12 @@ Fetches the logs with the given task id and test name.
    * - Name        
      - Type           
      - Description
-   * - ``proc_name``
-     - string
-     - Optional. The name of the process.
    * - ``execution``
      - int
      - Optional. Execution of the task id. If not specified, will return the latest execution.
+   * - ``proc_name``
+     - string
+     - Optional. The name of the process.
    * - ``start``
      - string
      - Optional. The start time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
@@ -608,8 +651,8 @@ Fetches the log metadata with the given task id and test name.
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
 
-Get Logs By Group Name
-```````````````````````
+Get Logs By Test Name And Group ID
+``````````````````````````````````
 :: 
 
  GET /buildlogger/test_name/{task_id}/{test_name}/group/{group_id}
