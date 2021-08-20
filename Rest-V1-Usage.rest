@@ -457,10 +457,10 @@ Fetches the log with the given id.
      - string
      - Optional. The end time of the targeted time interval. The format is "YYYY-MM-DDTHH:MM:SS%2B00:00".
    * - ``print_priority``
-     - string
+     - bool
      - Optional. If "true" the log lines will be returned prefixed with their priority.
    * - ``print_time``
-     - string
+     - bool
      - Optional. If "true" the log lines will be returned prefixed with their timestamp.
    * - ``limit``
      - int
@@ -503,10 +503,10 @@ Fetches the logs with the given task id.
      - string
      - Optional. The end time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
    * - ``print_priority``
-     - string
+     - bool
      - Optional. If "true" the log lines will be returned prefixed with their priority.
    * - ``print_time``
-     - string
+     - bool
      - Optional. If "true" the log lines will be returned prefixed with their timestamp.
    * - ``limit``
      - int
@@ -549,10 +549,10 @@ Fetches the logs with the given task id and group id.
      - string
      - Optional. The end time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
    * - ``print_priority``
-     - string
+     - bool
      - Optional. If "true" the log lines will be returned prefixed with their priority.
    * - ``print_time``
-     - string
+     - bool
      - Optional. If "true" the log lines will be returned prefixed with their timestamp.
    * - ``limit``
      - int
@@ -614,10 +614,10 @@ Fetches the logs with the given task id and test name.
      - string
      - Optional. The end time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
    * - ``print_priority``
-     - string
+     - bool
      - Optional. If "true" the log lines will be returned prefixed with their priority.
    * - ``print_time``
-     - string
+     - bool
      - Optional. If "true" the log lines will be returned prefixed with their timestamp.
    * - ``limit``
      - int
@@ -676,10 +676,10 @@ Fetches the logs with the given task id, test name, and group id.
      - string
      - Optional. The end time of the targeted time interval. The format is "YYYY-DD-MMTHH:MM:SS%2B00:00".
    * - ``print_priority``
-     - string
+     - bool
      - Optional. If "true" the log lines will be returned prefixed with their priority.
    * - ``print_time``
-     - string
+     - bool
      - Optional. If "true" the log lines will be returned prefixed with their timestamp.
    * - ``limit``
      - int
@@ -836,6 +836,28 @@ Fetches all test results for the given task ID and test name.
    * - Name        
      - Type           
      - Description
+   * - ``execution``
+     - int
+     - Optional. The execution number for the task. Defaults to the latest task execution if unspecified.
+
+Get Failed Test Results Sample
+``````````````````````````````
+:: 
+
+ GET /test_results/task_id/{task_id}/failed_sample
+
+Fetches a sample of maximum size 10 failed test result names, returned as a JSON array of strings.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``display_task``
+     - bool
+     - Optional. Pass "true" when the task ID corresponds to a display task.
    * - ``execution``
      - int
      - Optional. The execution number for the task. Defaults to the latest task execution if unspecified.
