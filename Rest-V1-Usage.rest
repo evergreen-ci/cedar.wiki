@@ -779,12 +779,26 @@ Objects
      - time
      - The time the test ended.
 
+.. list-table:: **APITestResultsStats**
+   :widths: 25 10 55
+   :header-rows: 1
+ 
+   * - Name
+     - Type
+     - Description
+   * - ``total_count``
+     - int
+     - The total number of tests in this group of test results.
+   * - ``failed_count``
+     - int
+     - The number of tests that failed in this group of test results.
+
 Endpoints
 ~~~~~~~~~
 
 
-Get All Test Results By Task ID
-```````````````````````````````
+Get Test Results By Task ID
+```````````````````````````
 :: 
 
  GET /test_results/task_id/{task_id}
@@ -798,44 +812,12 @@ Fetches all test results for the given task ID.
    * - Name        
      - Type           
      - Description
-   * - ``execution``
-     - int
-     - Optional. The execution number for the task. Defaults to the latest task execution if unspecified.
-
-Get All Test Results By Display Task ID
-```````````````````````````````````````
-:: 
-
- GET /test_results/display_task_id/{display_task_id}
-
-Fetches all test results for the given display task ID.
-
-.. list-table:: **Parameters**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name        
-     - Type           
-     - Description
-   * - ``execution``
-     - int
-     - Optional. The execution number for the task. Defaults to the latest task execution if unspecified.
-
-Get A Test Result By Task ID And Test Name
-``````````````````````````````````````````
-:: 
-
- GET /test_results/test_name/{task_id}/{test_name}
-
-Fetches all test results for the given task ID and test name.
-
-.. list-table:: **Parameters**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name        
-     - Type           
-     - Description
+   * - ``display_task``
+     - bool
+     - Optional. Pass "true" when the task ID corresponds to a display task.
+   * - ``test_name``
+     - string
+     - Optional. The name (unique or display) of a test in this group of test results to fetch.
    * - ``execution``
      - int
      - Optional. The execution number for the task. Defaults to the latest task execution if unspecified.
@@ -847,6 +829,28 @@ Get Failed Test Results Sample
  GET /test_results/task_id/{task_id}/failed_sample
 
 Fetches a sample of maximum size 10 failed test result names, returned as a JSON array of strings.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``display_task``
+     - bool
+     - Optional. Pass "true" when the task ID corresponds to a display task.
+   * - ``execution``
+     - int
+     - Optional. The execution number for the task. Defaults to the latest task execution if unspecified.
+
+Get Test Results Stats
+``````````````````````
+:: 
+
+ GET /test_results/task_id/{task_id}/stats
+
+Fetches basic stats of the test results.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
