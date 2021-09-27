@@ -259,7 +259,10 @@ Fetches the performance results with the given task name. Results are sorted by 
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
    * - ``limit``
      - int
-     - Optional. Limit on the number of results returned.
+     - Optional. Limit on the number of results returned, mostly used for pagination.
+   * - ``skip``
+     - int
+     - Optional. The number of results to skip before returning results, mostly used for pagination. Users typically do not need to set this 
 
 Get Performance Results By Version
 ``````````````````````````````````
