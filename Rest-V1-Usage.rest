@@ -68,7 +68,7 @@ Objects
      - Time that the performance test completed.
    * - ``artifacts``
      - array
-     - List of Artifact Info objects relevant to this performance result.
+     - Array of ``Artifact Info`` objects.
    * - ``rollups``
      - object
      - ``Perf Rollups`` object.
@@ -112,10 +112,10 @@ Objects
      - If a subtest, the unique identifier of the parent performance result.
    * - ``tags``
      - array
-     - List of strings representing any tags that are relevant for this test.
+     - Array of strings representing any tags that are relevant for this test.
    * - ``arguments``
-     - map[string]int
-     - Map of arguments (such as thread level) for this specific test run.
+     - object
+     - Mapping of arguments (such as thread level) to their values for this specific test run.
 
 .. list-table:: **Artifact Info**
    :widths: 25 10 55
@@ -144,7 +144,7 @@ Objects
      - Schema of the file at ``path``.
    * - ``tags``
      - array
-     - List of strings representing tags that are relevant for this specific artifact.
+     - Array of strings representing tags that are relevant for this specific artifact.
    * - ``created_at``
      - time
      - Time this artifact was created.
@@ -336,7 +336,7 @@ Objects
      - Unique identifier of this log.
    * - ``info``
      - object
-     - Log Info object.
+     - ``Log Info`` object.
    * - ``created_at``
      - time
      - Time that the log was created.
@@ -347,8 +347,8 @@ Objects
      - float64
      - Total duration (in seconds) of the log.
    * - ``artifact``
-     - log_artifact_info_object
-     - Object containing information about the "bucket" (offline blob storage) where the log lines are stored.
+     - object
+     - ``Log Artifact Info`` object.
 
 .. list-table:: **Log Info**
    :widths: 25 10 55
@@ -389,10 +389,10 @@ Objects
      - Format of the log.
    * - ``tags``
      - array
-     - List of strings representing any tags that are relevant for this test, task, or log.
+     - Array of strings representing any tags that are relevant for this test, task, or log.
    * - ``arguments``
-     - map[string]int
-     - Map of arguments (such as thread level) for this specific test run, task run, or log. 
+     - object
+     - Mapping of arguments (such as thread level) to their values for this specific test run, task run, or log. 
    * - ``exit_code``
      - int
      - Exit code of the process.  
@@ -412,7 +412,7 @@ Objects
      - Prefix in the bucket.
    * - ``chunks``
      - array
-     - List Log Chunk Info objects.
+     - Array of ``Log Chunk Info`` objects.
 
 .. list-table:: **Log Chunk Info**
    :widths: 25 10 55
@@ -443,7 +443,7 @@ Get A Log By ID
 
  GET /buildlogger/<id>
 
-Fetches the log with the given ID.
+Fetches the log with the given ID, returned as text.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -475,7 +475,7 @@ Get Log Metadata by ID
 
  GET /buildlogger/<id>/meta
 
-Fetches the log metadata with the given id.
+Fetches the log metadata with the given id, returned as a ``Log`` object.
 
 Get Logs By Task ID
 ```````````````````
@@ -483,7 +483,7 @@ Get Logs By Task ID
 
  GET /buildlogger/task_id/<task_id>
 
-Fetches the logs with the given task ID.
+Fetches the logs with the given task ID, returned as text.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -529,7 +529,7 @@ Get Logs By Task ID And Group ID
 
  GET /buildlogger/task_id/{task_id}/group/{group_id}
 
-Fetches the logs with the given task ID and group ID.
+Fetches the logs with the given task ID and group ID, returned as text.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -572,7 +572,7 @@ Get Log Metadata By Task ID
 
  GET /buildlogger/task_id/<task_id>/meta
 
-Fetches the log metadata with the given task ID.
+Fetches the log metadata with the given task ID, returned as a ``Log`` object.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -594,7 +594,7 @@ Get Logs By Test Name
 
  GET /buildlogger/test_name/{task_id}/{test_name}
 
-Fetches the logs with the given task ID and test name.
+Fetches the logs with the given task ID and test name, returned as text.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -637,7 +637,7 @@ Get Log Metadata By Test Name
 
  GET /buildlogger/test_name/{task_id}/{test_name}/meta
 
-Fetches the log metadata with the given task ID and test name.
+Fetches the log metadata with the given task ID and test name, returned as a ``Log`` object.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -659,7 +659,7 @@ Get Logs By Test Name And Group ID
 
  GET /buildlogger/test_name/{task_id}/{test_name}/group/{group_id}
 
-Fetches the logs with the given task ID, test name, and group ID.
+Fetches the logs with the given task ID, test name, and group ID, returned as text.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -726,7 +726,7 @@ Get A System Metric By Task ID
 
  GET /system_metrics/type/{task_id}/{type}
 
-Fetches the system metric for the given task ID and type of metric. The format of the result and the depend on the metric type being requested.
+Fetches the system metric for the given task ID and type of metric. The format of the result depends on the metric type being requested.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -745,6 +745,20 @@ A test result represents results of test execution collected during an Evergreen
 
 Objects
 ~~~~~~~
+
+.. list-table:: **Test Results**
+   :widths: 25 10 55
+   :header-rows: 1
+ 
+   * - Name
+     - Type
+     - Description
+   * - ``stats``
+     - object
+     - ``Test Stats`` object.
+   * - ``results``
+     - array
+     - Array of ``Test Result`` objects.
 
 .. list-table:: **Test Result**
    :widths: 25 10 55
@@ -768,6 +782,9 @@ Objects
    * - ``status``
      - string
      - The outcome of the test.
+   * - ``base_status``
+     - string
+     - The outcome of the test on the latest base task run, if applicable.
    * - ``log_test_name``
      - string
      - Test name identifier for the logs, if different than ``test_name``.
@@ -803,6 +820,9 @@ Objects
    * - ``failed_count``
      - int
      - Number of tests that failed in this group of test results.
+   * - ``filtered_count``
+     - int
+     - Number of tests after applying a specific set of filters on this group of test results. Only returned for routes where filtering is allowed.
 
 Endpoints
 ~~~~~~~~~
@@ -813,7 +833,7 @@ Get Test Results By Task ID
 
  GET /test_results/task_id/{task_id}
 
-Fetches all test results for the given task ID.
+Fetches all test results for the given task ID, returned as a ``Test Results`` object.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
@@ -845,7 +865,7 @@ Fetches all test results for the given task ID.
      - Optional. If "true" and ``sort_by`` set, test results will be sorted in descending order. Sort order defaults to ascending order.
    * - ``base_task_id``
      - string
-     - Optional. Task ID of the base task when sorting by base status—the latest execution is always fetched. If ``sort_by`` is set to ``base_status``, this parameter must be set.
+     - Optional. Task ID of this task's base task—the latest execution is always fetched. If ``sort_by`` is set to ``base_status``, this parameter must be set.
    * - ``limit``
      - int
      - Optional. Limit on the number of test results returned.
@@ -881,7 +901,7 @@ Get Test Results Stats
 
  GET /test_results/task_id/{task_id}/stats
 
-Fetches basic stats of the test results.
+Fetches basic stats of the test results, returned as a ``Test Stats`` object.
 
 .. list-table:: **Parameters**
    :widths: 25 10 55
