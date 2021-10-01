@@ -227,6 +227,14 @@ Fetches the performance results with the given task ID. Results are sorted by th
      - string
      - Optional. Tags to include for search. Repeat the parameter key if assigning more than one value.
 
+Get Count of Performance Results By Task ID
+``````````````````````````````````
+:: 
+
+ GET /perf/task_id/<task_id>/count
+
+Returns a count of perf results under the task ID without sending any additional data
+
 Get Performance Results By Task Name
 ````````````````````````````````````
 :: 
