@@ -231,9 +231,9 @@ Get Count of Performance Results By Task ID
 ``````````````````````````````````
 :: 
 
- GET /perf/task_id/<task_id>/count
+ GET /perf/task_id/<task_id>/<execution>/count
 
-Returns a count of perf results under the task ID without sending any additional data
+Returns a count of perf results under the task ID for designated execution without sending any additional data
 
 Get Performance Results By Task Name
 ````````````````````````````````````
