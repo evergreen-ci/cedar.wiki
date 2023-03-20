@@ -903,8 +903,8 @@ Fetches the merged test results and aggregated statistics for the given (task ID
      - object
      - Optional. ``Test Results Filter Options`` object for filtering, sorting, and pagination.
 
-Get Test Results Stats
-``````````````````````
+Get Merged Task Test Results Stats
+``````````````````````````````````
 :: 
 
  GET /test_results/tasks/stats
@@ -922,8 +922,8 @@ Fetches aggregated test results statistics of the given (task ID, execution) pai
      - array
      - Array of ``Task Test Results Options`` objects. At least one task must be specified.
 
-Get Failed Test Results Sample
-``````````````````````````````
+Get Merged Failed Test Sample
+`````````````````````````````
 :: 
 
  GET /test_results/tasks/failed_sample
