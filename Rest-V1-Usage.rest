@@ -749,12 +749,58 @@ Fetches the system metric for the given task ID and type of metric. The format o
 
 Test Result
 -----------
-A test result represents results of test execution collected during an Evergreen task.
+A test result represents the outcome of a test run during an Evergreen task.
 
 Objects
 ~~~~~~~
 
-.. list-table:: **Test Results**
+.. list-table:: **Test Results Task Options**
+   :widths: 25 10 55
+   :header-rows: 1
+ 
+   * - Name
+     - Type
+     - Description
+   * - ``task_id``
+     - string
+     - Unique identifier of the task.
+   * - ``execution``
+     - int
+     - Execution (run) of the task.
+
+.. list-table:: **Test Results Filter Options**
+   :widths: 25 10 55
+   :header-rows: 1
+ 
+   * - Name
+     - Type
+     - Description
+   * - ``test_name``
+     - string
+     - Optional. Display test name filter, can be an exact match or regular expression. See https://github.com/google/re2/wiki/Syntax for more information on regular expression syntax.
+   * - ``statuses``
+     - array
+     - Optional. Array of strings representing status filters, each filter must be an exact match.
+   * - ``group_id``
+     - string
+     - Optional. Group ID filter, must be an exact match.
+   * - ``sort_by``
+     - string
+     - Optional. Key by which to sort the test results. Accepted values are ``start``, ``duration``, ``test_name``, ``status``, and ``base_status``.
+   * - ``sort_order_dsc``
+     - bool
+     - Optional. If "true" and ``sort_by`` set, test results will be sorted in descending order. Sort order defaults to ascending order.
+   * - ``base_tasks``
+     - array
+     - Optional. Array of ``Test Results Task Options`` objects representing base tasks for comparison. If ``sort_by`` is set to ``base_status``, this parameter must be set.
+   * - ``limit``
+     - int
+     - Optional. Limit on the number of test results returned.
+   * - ``page``
+     - int
+     - Optional. Pagination key. Invalid if ``limit`` is not greater than 0.
+
+.. list-table:: **Task Test Results**
    :widths: 25 10 55
    :header-rows: 1
  
@@ -763,10 +809,27 @@ Objects
      - Description
    * - ``stats``
      - object
-     - ``Test Stats`` object.
+     - ``Task Test Results Stats`` object.
    * - ``results``
      - array
      - Array of ``Test Result`` objects.
+
+.. list-table:: **Task Test Results Stats**
+   :widths: 25 10 55
+   :header-rows: 1
+ 
+   * - Name
+     - Type
+     - Description
+   * - ``total_count``
+     - int
+     - Total number of tests in this group of test results.
+   * - ``failed_count``
+     - int
+     - Number of tests that failed in this group of test results.
+   * - ``filtered_count``
+     - int
+     - Number of tests after applying a specific set of filters on this group of test results. Only returned for routes where filtering is allowed.
 
 .. list-table:: **Test Result**
    :widths: 25 10 55
@@ -815,112 +878,65 @@ Objects
      - time
      - Time the test ended.
 
-.. list-table:: **Test Results Stats**
-   :widths: 25 10 55
-   :header-rows: 1
- 
-   * - Name
-     - Type
-     - Description
-   * - ``total_count``
-     - int
-     - Total number of tests in this group of test results.
-   * - ``failed_count``
-     - int
-     - Number of tests that failed in this group of test results.
-   * - ``filtered_count``
-     - int
-     - Number of tests after applying a specific set of filters on this group of test results. Only returned for routes where filtering is allowed.
-
 Endpoints
 ~~~~~~~~~
 
-Get Test Results By Task ID
-```````````````````````````
+Get Merged Task Test Results
+````````````````````````````
 :: 
 
- GET /test_results/task_id/{task_id}
+ GET /test_results/tasks
 
-Fetches all test results for the given task ID, returned as a ``Test Results`` object.
+Fetches the merged test results and aggregated statistics for the given (task ID, execution) pairs returned as a single ``Task Test Results`` object. Options are passed in as a JSON object in the request body.
 
-.. list-table:: **Parameters**
+.. list-table:: **Request Body**
    :widths: 25 10 55
    :header-rows: 1
 
    * - Name        
      - Type           
      - Description
-   * - ``display_task``
-     - bool
-     - Optional. Pass "true" when the task ID corresponds to a display task.
-   * - ``execution``
-     - int
-     - Optional. Execution of the task. Defaults to the latest execution of the task.
-   * - ``test_name``
-     - string
-     - Optional. Display test name filter, can be an exact match or regular expression. See https://github.com/google/re2/wiki/Syntax for more information on regular expression syntax.
-   * - ``status``
-     - string
-     - Optional. Status filter, must be an exact match. Repeat the parameter key if assigning more than one value.
-   * - ``group_id``
-     - string
-     - Optional. Group ID filter, must be an exact match.
-   * - ``sort_by``
-     - string
-     - Optional. Key by which to sort the test results. Accepted values are ``start``, ``duration``, ``test_name``, ``status``, and ``base_status``.
-   * - ``sort_order_dsc``
-     - bool
-     - Optional. If "true" and ``sort_by`` set, test results will be sorted in descending order. Sort order defaults to ascending order.
-   * - ``base_task_id``
-     - string
-     - Optional. Task ID of this task's base task—the latest execution is always fetched. If ``sort_by`` is set to ``base_status``, this parameter must be set.
-   * - ``limit``
-     - int
-     - Optional. Limit on the number of test results returned.
-   * - ``page``
-     - int
-     - Optional. Pagination key. Invalid if ``limit`` is not greater than 0.
-
-Get Failed Test Results Sample
-``````````````````````````````
-:: 
-
- GET /test_results/task_id/{task_id}/failed_sample
-
-Fetches a sample of maximum size 10 failed test result names, returned as a JSON array of strings.
-
-.. list-table:: **Parameters**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name        
-     - Type           
-     - Description
-   * - ``display_task``
-     - bool
-     - Optional. Pass "true" when the task ID corresponds to a display task.
-   * - ``execution``
-     - int
-     - Optional. Execution of the task. Defaults to the latest execution of the task.
+   * - ``tasks``
+     - array
+     - Array of ``Task Test Results Options`` objects. At least one task must be specified.
+   * - ``filter``
+     - object
+     - Optional. ``Test Results Filter Options`` object for filtering, sorting, and pagination.
 
 Get Test Results Stats
 ``````````````````````
 :: 
 
- GET /test_results/task_id/{task_id}/stats
+ GET /test_results/tasks/stats
 
-Fetches basic stats of the test results, returned as a ``Test Stats`` object.
+Fetches aggregated test results statistics of the given (task ID, execution) pairs, returned as a ``Task Test Results Stats`` object. Options are passed in as a JSON object in the request body.
 
-.. list-table:: **Parameters**
+.. list-table:: **Request Body**
    :widths: 25 10 55
    :header-rows: 1
 
    * - Name        
      - Type           
      - Description
-   * - ``display_task``
-     - bool
-     - Optional. Pass "true" when the task ID corresponds to a display task.
-   * - ``execution``
-     - int
-     - Optional. Execution of the task. Defaults to the latest execution of the task.
+   * - ``tasks``
+     - array
+     - Array of ``Task Test Results Options`` objects. At least one task must be specified.
+
+Get Failed Test Results Sample
+``````````````````````````````
+:: 
+
+ GET /test_results/tasks/failed_sample
+
+Fetches a sample of maximum size 10 of display test names that failed in the given (task ID, execution) pairs, returned as a JSON array of strings. Options are passed in as a JSON object in the request body.
+
+.. list-table:: **Request Body**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name        
+     - Type           
+     - Description
+   * - ``tasks``
+     - array
+     - Array of ``Task Test Results Options`` objects. At least one task must be specified.
