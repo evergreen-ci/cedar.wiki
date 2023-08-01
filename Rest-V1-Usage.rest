@@ -800,12 +800,9 @@ Objects
    * - ``group_id``
      - string
      - Optional. Group ID filter, must be an exact match.
-   * - ``sort_by``
-     - string
-     - Optional. Key by which to sort the test results. Accepted values are ``start``, ``duration``, ``test_name``, ``status``, and ``base_status``.
-   * - ``sort_order_dsc``
-     - bool
-     - Optional. If "true" and ``sort_by`` set, test results will be sorted in descending order. Sort order defaults to ascending order.
+   * - ``sort``
+     - array
+     - Optional. Array of ``Test Results Sort By`` objects where each element specifies a sort criteria. In the case of multiple sort criteria, precedence is dictated by the ordering of the elements.
    * - ``base_tasks``
      - array
      - Optional. Array of ``Test Results Task Options`` objects representing base tasks for comparison. If ``sort_by`` is set to ``base_status``, this parameter must be set.
@@ -815,6 +812,20 @@ Objects
    * - ``page``
      - int
      - Optional. Pagination key. Invalid if ``limit`` is not greater than 0.
+
+.. list-table:: **Test Results Sort By**
+   :widths: 25 10 55
+   :header-rows: 1
+ 
+   * - Name
+     - Type
+     - Description
+   * - ``key``
+     - string
+     - Key by which to sort the test results. Accepted values are ``start``, ``duration``, ``test_name``, ``status``, and ``base_status``.
+   * - ``order_dsc``
+     - bool
+     - Optional. If "true" and ``sort_by`` set, test results will be sorted in descending order. Sort order defaults to ascending order.
 
 .. list-table:: **Task Test Results**
    :widths: 25 10 55
