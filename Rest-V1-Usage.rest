@@ -805,7 +805,7 @@ Objects
      - Optional. Array of ``Test Results Sort By`` objects where each element specifies a sort criteria. In the case of multiple sort criteria, precedence is dictated by the ordering of the elements.
    * - ``base_tasks``
      - array
-     - Optional. Array of ``Test Results Task Options`` objects representing base tasks for comparison. If ``sort_by`` is set to ``base_status``, this parameter must be set.
+     - Optional. Array of ``Test Results Task Options`` objects representing base tasks for comparison. If sorting on ``base_status`` is specified, this parameter must be set.
    * - ``limit``
      - int
      - Optional. Limit on the number of test results returned.
@@ -825,7 +825,7 @@ Objects
      - Key by which to sort the test results. Accepted values are ``start``, ``duration``, ``test_name``, ``status``, and ``base_status``.
    * - ``order_dsc``
      - bool
-     - Optional. If "true" and ``sort_by`` set, test results will be sorted in descending order. Sort order defaults to ascending order.
+     - Optional. Sort the specified ``key`` in descending order. Sort order defaults to ascending order.
 
 .. list-table:: **Task Test Results**
    :widths: 25 10 55
