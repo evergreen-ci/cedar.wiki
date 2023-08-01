@@ -793,7 +793,10 @@ Objects
      - Description
    * - ``test_name``
      - string
-     - Optional. Display test name filter, can be an exact match or regular expression. See https://github.com/google/re2/wiki/Syntax for more information on regular expression syntax.
+     - Optional. Test name filter, can be an exact match or a regular expression. The default behavior favors matching on the display test name, if it exists; to match only on the test name specify ``exclude_display_names``. See https://github.com/google/re2/wiki/Syntax for more information on regular expression syntax.
+   * - ``exclude_display_names``
+     - bool
+     - Optional. Exclude display test names when filtering on the specified ``test_name``. 
    * - ``statuses``
      - array
      - Optional. Array of strings representing status filters, each filter must be an exact match.
@@ -873,10 +876,10 @@ Objects
      - Execution (run) of the task.
    * - ``test_name``
      - string
-     - Name of the test.
-   * - ``trial``
-     - int
-     - Test trial number.
+     - Unique name of this test within a task execution.
+   * - ``display_test_name``
+     - string
+     - Optional human-readable name of the test. May not be unique within a task execution.
    * - ``status``
      - string
      - The outcome of the test.
